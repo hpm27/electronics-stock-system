@@ -10,6 +10,8 @@ from src.routes.components import components_bp
 from src.routes.purchases import purchases_bp
 from src.routes.categories import categories_bp
 from src.routes.uploads import uploads_bp
+from src.routes.locations import locations_bp
+from src.routes.images import images_bp
 
 app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), 'static'))
 app.config['SECRET_KEY'] = 'electronics_inventory_secret_key_2024'
@@ -23,6 +25,8 @@ app.register_blueprint(components_bp, url_prefix='/api')
 app.register_blueprint(purchases_bp, url_prefix='/api')
 app.register_blueprint(categories_bp, url_prefix='/api')
 app.register_blueprint(uploads_bp, url_prefix='/api')
+app.register_blueprint(locations_bp)
+app.register_blueprint(images_bp)
 
 # Database configuration
 app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{os.path.join(os.path.dirname(__file__), 'database', 'app.db')}"
